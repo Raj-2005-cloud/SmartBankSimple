@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Current Balance: ₹ {{ balance }}</h2>
+
+    <h3>Deposit</h3>
+    <form action="/deposit" method="post">
+        <input type="number" name="amount" required>
+        <button type="submit">Deposit</button>
+    </form>
+
+    <h3>Withdraw</h3>
+    <form action="/withdraw" method="post">
+        <input type="number" name="amount" required>
+        <button type="submit">Withdraw</button>
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
