@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank Enterprise - Modern Java OOP Banking</title>
+    <meta name="description" content="Next-generation banking platform built in Java with clean Object-Oriented Architecture, real-time transactions, and high-performance services.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow top-left"></div>
+    <div class="background-glow bottom-right"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🏦</span>
+                <span class="logo-text">Smart<span class="highlight">Bank</span></span>
+                <span class="badge badge-tech">Java 17 OOP</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">OOP Architecture</a>
+                <a href="#tech-specs" class="nav-link">Specifications</a>
+                <a href="/dashboard" class="btn btn-primary" id="launch-dashboard-btn">
+                    <span>Launch Banking Dashboard</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-tag">
+                <span class="pulse-dot"></span>
+                Enterprise Java Banking Engine
+            </div>
+            <h1 class="hero-title">
+                Smart Banking Powered by <br>
+                <span class="gradient-text">Object-Oriented Architecture</span>
+            </h1>
+            <p class="hero-subtitle">
+                Engineered from the ground up in pure Java 17. Featuring rigorous encapsulation, 
+                polymorphic account types, thread-safe financial transactions, and dual CLI & Web interfaces.
+            </p>
+            <div class="hero-cta-group">
+                <a href="/dashboard" class="btn btn-hero btn-primary" id="hero-enter-dashboard">
+                    <span>Enter Live Dashboard</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#features" class="btn btn-hero btn-secondary">
+                    <span>Explore OOP Design</span>
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-card-grid">
+                <div class="stat-card">
+                    <div class="stat-value">₹10,000+</div>
+                    <div class="stat-label">Initial Seed Balance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Pure Java (Zero Ext. Deps)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4.5%</div>
+                    <div class="stat-label">Savings APY Compounding</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">₹20,000</div>
+                    <div class="stat-label">Current Overdraft Cover</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Core Principles</span>
+                <h2 class="section-title">Object-Oriented Architecture</h2>
+                <p class="section-desc">How fundamental OOP concepts power every financial transaction in SmartBank.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon icon-encap">🔒</div>
+                    <h3>Encapsulation</h3>
+                    <p>Protected balance states, private PIN verification, immutable transaction records, and guarded defensive copying preventing external tampering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-inherit">🧬</div>
+                    <h3>Inheritance</h3>
+                    <p>Base <code>Account</code> class extended by specialized <code>SavingsAccount</code> (with minimum balance thresholds) and <code>CurrentAccount</code> (with overdraft facilities).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-poly">🎭</div>
+                    <h3>Polymorphism</h3>
+                    <p>Dynamic method overriding for custom withdrawal rules, overloaded deposit signatures, and interface-driven dispatch via <code>InterestBearing</code>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-abstract">🏛️</div>
+                    <h3>Abstraction</h3>
+                    <p>Decoupled service contracts (<code>IBankService</code>, <code>ITransactionService</code>) and <code>AccountFactory</code> shielding domain logic from presentation layers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech-specs" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Specifications</span>
+                <h2 class="section-title">Dual Interface Capabilities</h2>
+                <p class="section-desc">Run via interactive terminal console or modern glassmorphic web dashboard.</p>
+            </div>
+
+            <div class="specs-wrapper">
+                <div class="spec-column">
+                    <div class="spec-header">
+                        <span class="spec-pill">Console Interface</span>
+                        <h3>Interactive CLI Mode</h3>
+                    </div>
+                    <div class="terminal-preview">
+                        <pre><code>$ java -cp bin com.smartbank.Main --cli
+===============================================================
+          WELCOME TO SMARTBANK ENTERPRISE (JAVA OOP)           
+===============================================================
+👤 Active Account : [SAVINGS] SB-1001 | Holder: Raj Vardhan
+💰 Current Balance: ₹10,000.00
+---------------------------------------------------------------
+1. View Account Details     2. Deposit Funds
+3. Withdraw Funds           4. Transfer Money
+5. Apply Interest           6. View Statement</code></pre>
+                    </div>
+                </div>
+
+                <div class="spec-column">
+                    <div class="spec-header">
+                        <span class="spec-pill">Web Interface</span>
+                        <h3>Modern Web Dashboard</h3>
+                    </div>
+                    <div class="web-preview-box">
+                        <div class="preview-metric">
+                            <span class="preview-label">Live Active Account</span>
+                            <span class="preview-val">Raj Vardhan (SB-1001)</span>
+                        </div>
+                        <div class="preview-balance">
+                            <span class="currency">₹</span>
+                            <span class="amount">10,000.00</span>
+                        </div>
+                        <div class="preview-actions">
+                            <a href="/dashboard" class="btn btn-sm btn-primary">Open Full Web Dashboard →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 SmartBank Enterprise. Engineered in Java 17 with strict OOP Principles.</p>
+            <div class="footer-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="https://github.com/Raj-2005-cloud/SmartBankSimple" target="_blank" rel="noopener">GitHub Repository</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

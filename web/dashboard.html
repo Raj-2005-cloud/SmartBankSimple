@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank Dashboard - Java OOP Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="dash-navbar">
+        <div class="dash-nav-container">
+            <div class="dash-brand">
+                <a href="/" class="brand-link">
+                    <span class="logo-icon">🏦</span>
+                    <span class="logo-text">Smart<span class="highlight">Bank</span></span>
+                </a>
+                <span class="badge badge-tech" id="server-status-badge">● Java 17 Online</span>
+            </div>
+
+            <div class="account-selector-bar">
+                <label for="account-select" class="selector-label">Active Account:</label>
+                <div class="select-wrapper">
+                    <select id="account-select" class="styled-select" onchange="switchAccount(this.value)">
+                        <option value="SB-1001">Loading accounts...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dash-nav-actions">
+                <button class="btn btn-outline btn-sm" onclick="openModal('create-account-modal')" id="btn-open-account-modal">
+                    ➕ Open Account
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="applyInterest()" id="btn-apply-interest">
+                    📈 Apply Interest
+                </button>
+                <a href="/" class="btn btn-secondary btn-sm">
+                    🏠 Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dash-main container">
+        <!-- Main Balance & Account Card -->
+        <div class="balance-hero-grid">
+            <div class="card balance-card">
+                <div class="balance-card-header">
+                    <div>
+                        <span class="card-eyebrow" id="account-holder-name">Raj Vardhan</span>
+                        <h2 class="card-acc-number" id="display-acc-number">SB-1001</h2>
+                    </div>
+                    <div class="acc-type-pill" id="display-acc-type">SAVINGS</div>
+                </div>
+
+                <div class="balance-figure-wrapper">
+                    <div class="balance-label">Current Available Balance</div>
+                    <div class="balance-amount-row">
+                        <span class="currency-symbol">₹</span>
+                        <span class="balance-number" id="display-balance">10,000.00</span>
+                    </div>
+                </div>
+
+                <div class="balance-card-footer" id="account-special-info">
+                    <div class="meta-item">
+                        <span class="meta-title">Annual Interest Rate</span>
+                        <span class="meta-val" id="display-interest-rate">4.5% p.a.</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-title">Minimum Balance</span>
+                        <span class="meta-val" id="display-min-balance">₹1,000.00</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-title">Status</span>
+                        <span class="meta-val status-active" id="display-status">ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Summary -->
+            <div class="card summary-card">
+                <h3 class="summary-title">Financial Activity</h3>
+                <div class="activity-stats-list">
+                    <div class="activity-row">
+                        <div class="activity-icon icon-deposit">↓</div>
+                        <div class="activity-info">
+                            <span class="activity-label">Total Deposits / Credits</span>
+                            <span class="activity-amount text-success" id="stat-total-deposits">₹10,000.00</span>
+                        </div>
+                    </div>
+                    <div class="activity-row">
+                        <div class="activity-icon icon-withdraw">↑</div>
+                        <div class="activity-info">
+                            <span class="activity-label">Total Withdrawals</span>
+                            <span class="activity-amount text-danger" id="stat-total-withdrawals">₹0.00</span>
+                        </div>
+                    </div>
+                    <div class="activity-row">
+                        <div class="activity-icon icon-txns">📑</div>
+                        <div class="activity-info">
+                            <span class="activity-label">Recorded Transactions</span>
+                            <span class="activity-count" id="stat-total-txns">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Cards Grid -->
+        <div class="actions-grid">
+            <!-- Deposit Form Card -->
+            <div class="card action-card">
+                <div class="action-card-header">
+                    <span class="action-icon">💵</span>
+                    <div>
+                        <h3 class="action-title">Deposit Money</h3>
+                        <p class="action-desc">Add funds instantly to this account</p>
+                    </div>
+                </div>
+                <form id="form-deposit" onsubmit="handleDeposit(event)">
+                    <div class="form-group">
+                        <label for="deposit-amount">Deposit Amount (₹)</label>
+                        <input type="number" id="deposit-amount" class="form-input" min="1" step="0.01" placeholder="e.g. 5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deposit-desc">Description / Note</label>
+                        <input type="text" id="deposit-desc" class="form-input" placeholder="e.g. Salary, Client Payment" value="Cash Deposit">
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block" id="btn-submit-deposit">
+                        <span>Deposit Funds</span>
+                        <span>↓</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Withdraw Form Card -->
+            <div class="card action-card">
+                <div class="action-card-header">
+                    <span class="action-icon">💸</span>
+                    <div>
+                        <h3 class="action-title">Withdraw Money</h3>
+                        <p class="action-desc">Withdraw with minimum balance/overdraft validation</p>
+                    </div>
+                </div>
+                <form id="form-withdraw" onsubmit="handleWithdraw(event)">
+                    <div class="form-group">
+                        <label for="withdraw-amount">Withdrawal Amount (₹)</label>
+                        <input type="number" id="withdraw-amount" class="form-input" min="1" step="0.01" placeholder="e.g. 2000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdraw-desc">Description / Note</label>
+                        <input type="text" id="withdraw-desc" class="form-input" placeholder="e.g. ATM, Bill Payment" value="ATM Cash Withdrawal">
+                    </div>
+                    <button type="submit" class="btn btn-danger btn-block" id="btn-submit-withdraw">
+                        <span>Withdraw Funds</span>
+                        <span>↑</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Transfer Funds Card -->
+            <div class="card action-card">
+                <div class="action-card-header">
+                    <span class="action-icon">🔄</span>
+                    <div>
+                        <h3 class="action-title">Transfer Funds</h3>
+                        <p class="action-desc">Send money directly to another SmartBank account</p>
+                    </div>
+                </div>
+                <form id="form-transfer" onsubmit="handleTransfer(event)">
+                    <div class="form-group">
+                        <label for="transfer-target">Recipient Account</label>
+                        <select id="transfer-target" class="form-input styled-select" required>
+                            <option value="">Select Recipient Account...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transfer-amount">Amount (₹)</label>
+                        <input type="number" id="transfer-amount" class="form-input" min="1" step="0.01" placeholder="e.g. 1500" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transfer-desc">Transfer Note</label>
+                        <input type="text" id="transfer-desc" class="form-input" placeholder="e.g. Shared Rent, Dinner Split" value="Fund Transfer">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-submit-transfer">
+                        <span>Transfer Funds</span>
+                        <span>→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Transactions History Table Section -->
+        <section class="txns-section">
+            <div class="txns-header-row">
+                <div>
+                    <h3 class="txns-section-title">Transaction History</h3>
+                    <p class="txns-section-subtitle">Real-time immutable ledger records for this account</p>
+                </div>
+                <div class="txns-controls">
+                    <button class="btn btn-secondary btn-sm" onclick="loadAccountData(currentAccNo)">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container card">
+                <table class="styled-table" id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Timestamp</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Balance After</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">Loading transaction records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Create Account Modal -->
+    <div id="create-account-modal" class="modal-backdrop hidden" onclick="handleBackdropClick(event)">
+        <div class="modal-box card">
+            <div class="modal-header">
+                <h3 class="modal-title">Open New Bank Account</h3>
+                <button class="btn-close" onclick="closeModal('create-account-modal')">×</button>
+            </div>
+            <form id="form-create-account" onsubmit="handleCreateAccount(event)">
+                <div class="form-group">
+                    <label for="new-cust-name">Full Customer Name</label>
+                    <input type="text" id="new-cust-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-cust-email">Email Address</label>
+                    <input type="email" id="new-cust-email" class="form-input" placeholder="e.g. rahul@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-cust-phone">Phone Number</label>
+                    <input type="tel" id="new-cust-phone" class="form-input" placeholder="e.g. +91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-acc-type">Account Type (OOP Subclass)</label>
+                    <select id="new-acc-type" class="form-input styled-select" required>
+                        <option value="SAVINGS">Savings Account (4.5% APY, Min Bal ₹1,000)</option>
+                        <option value="CURRENT">Current Account (₹15,000 Overdraft Limit)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-initial-deposit">Initial Deposit (₹)</label>
+                    <input type="number" id="new-initial-deposit" class="form-input" min="1000" step="100" value="5000" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('create-account-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Open Account Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
